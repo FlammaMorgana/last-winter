@@ -919,7 +919,7 @@ body:not(.tour-on) #tourbox { display: none !important; }
     /* rewarded: необязательный бонус в сводке суток */
     function rewardButton() {
       var box = $('ovlbtns'), s = Z.ui.s;
-      if (!box || platform !== 'yandex' || !s) return;
+      if (!box || !s) return;
       if (s.over || s.pendingFinale || (s.flags && s.flags.needSuccessor)) return;
       s.flags = s.flags || {};
       if (s.flags.__ygRewardDay === s.day) return;
