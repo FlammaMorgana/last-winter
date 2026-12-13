@@ -729,6 +729,11 @@ body:not(.tour-on) #tourbox { display: none !important; }
     opts = opts || {};
     return new Promise(function (resolve) {
       var useVK = platform === 'vk';
+      if (useVK && /[?&]vk_platform=desktop/.test(location.search)) {
+        /* в веб-версии ВК на ПК rewarded-видео платформа не отдаёт — честно сообщаем */
+        if (opts.onUnavailable) try { opts.onUnavailable(); } catch (e) {}
+        resolve({ rewarded: false }); return;
+      }
       if (useVK && !window.vkBridge) {
         if (opts.onUnavailable) try { opts.onUnavailable(); } catch (e) {}
         resolve({ rewarded: false }); return;
@@ -753,7 +758,7 @@ body:not(.tour-on) #tourbox { display: none !important; }
         try {
           window.vkBridge.send('VKWebAppShowNativeAds', { ad_format: 'reward' })
             .then(function () { got = true; if (opts.onReward) try { opts.onReward(); } catch (e) { log(e); } finish(); })
-            .catch(function (e) { log(e); finish(); });
+            .catch(function (e) { log(e); if (opts.onUnavailable) try { opts.onUnavailable(); } catch (e2) {} finish(); });
         } catch (e) { finish(); }
       } else {
         try {
